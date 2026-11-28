@@ -35,7 +35,7 @@ var UNI_SETTINGS = {
 
 var UNI_PRODUCTS = {
   singles: [
-    {"title": "ACE ULTRA PREMIUM", "url": "product.html?id=ace-ultra-premium-2g", "price": 35.99, "compareAt": null, "priceMax": 35.99, "variants": 3, "available": true, "image": {"src": "images/ace-ultra.webp", "width": 640, "height": 640}, "buyUrl": ""},
+    {"title": "ACE ULTRA PREMIUM", "url": "product.html?id=ace-ultra-premium-2g", "price": 1.99, "compareAt": null, "priceMax": 1.99, "variants": 3, "available": true, "image": {"src": "images/ace-ultra.webp", "width": 640, "height": 640}, "buyUrl": ""},
     {"title": "Boutiq Switch V5", "url": "product.html?id=boutiq-switch-v5", "price": 35.99, "compareAt": null, "priceMax": 35.99, "variants": 2, "available": true, "image": {"src": "images/boutiq-v5.webp", "width": 1201, "height": 1201}, "buyUrl": ""},
     {"title": "MUHA MEDS (SUMMER EDITION)", "url": "product.html?id=muha-meds-sumer-edition", "price": 35.99, "compareAt": null, "priceMax": 35.99, "variants": 1, "available": false, "image": {"src": "images/muha-summer.webp", "width": 600, "height": 600}, "buyUrl": ""},
     {"title": "RAW GARDEN LIVE RESIN (1G)", "url": "product.html?id=raw-garden-live-resin-1g", "price": 42.99, "compareAt": null, "priceMax": 42.99, "variants": 3, "available": true, "image": {"src": "images/raw-garden.webp", "width": 1024, "height": 1024}, "buyUrl": ""},

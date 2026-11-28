@@ -10,7 +10,7 @@ window.UNI_CATALOG = {
   "ace-ultra-premium-2g": {
     title: "ACE ULTRA PREMIUM",
     group: "singles",
-    price: 35.99,
+    price: 1.99,
     compareAt: null,
     variants: ["Hybrid", "Sativa", "Indica"],
     variantLabel: "Options",
