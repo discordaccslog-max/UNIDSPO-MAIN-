@@ -105,7 +105,7 @@
         "single"
       ],
       "vendor": "My Store",
-      "price": 1.99,
+      "price": 35.99,
       "price_note": "Same price for every variant.",
       "available": true,
       "inventory_tracked": false,
@@ -125,7 +125,7 @@
             "Options": "Hybrid"
           },
           "title": "Hybrid",
-          "price": 1.99,
+          "price": 35.99,
           "compare_at_price": null,
           "available": true,
           "inventory_quantity": null
@@ -135,7 +135,7 @@
             "Options": "Sativa"
           },
           "title": "Sativa",
-          "price": 1.99,
+          "price": 35.99,
           "compare_at_price": null,
           "available": true,
           "inventory_quantity": null
@@ -145,7 +145,7 @@
             "Options": "Indica"
           },
           "title": "Indica",
-          "price": 1.99,
+          "price": 35.99,
           "compare_at_price": null,
           "available": true,
           "inventory_quantity": null
