@@ -218,6 +218,59 @@ function buildTrackingEmail({ firstName, orderNumber, carrier, trackingNumber, e
 }
 
 /* --------------------------------------------------------------------
+   Template: manual confirmation
+
+   For orders where the auto-confirmation on /order-success never fired
+   (customer closed tab, ad blocker, etc.). Deliberately minimal — no
+   item details, no prices, no addresses. Just "we got your order,
+   tracking to follow." This way the admin doesn't need to look anything
+   up before sending — just email + optional name + optional order #.
+   -------------------------------------------------------------------- */
+
+function buildManualConfirmationEmail({ firstName, orderNumber }) {
+  const greetingName = firstName ? esc(firstName) : '';
+  const headline = greetingName
+    ? `Thanks for your order, ${greetingName}!`
+    : `Thanks for your order!`;
+  const orderTag = orderNumber
+    ? `<p style="margin:14px 0 4px;font-family:'Figtree',Arial,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FFD976;">Order ${esc(orderNumber)}</p>`
+    : `<p style="margin:14px 0 4px;font-family:'Figtree',Arial,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FFD976;">Order Confirmation</p>`;
+
+  const body = `
+    <tr>
+      <td style="background:#111113;padding:36px 32px 28px;text-align:left;">
+        <table role="presentation" cellpadding="0" cellspacing="0">
+          <tr>
+            <td style="width:52px;height:52px;border-radius:50%;background:rgba(212,175,55,0.12);text-align:center;vertical-align:middle;">
+              <span style="display:inline-block;font-size:28px;line-height:52px;color:#FFD976;">&#x2713;</span>
+            </td>
+          </tr>
+        </table>
+        ${orderTag}
+        <h1 style="margin:4px 0 14px;font-family:'Oswald',Arial,sans-serif;font-size:30px;font-weight:500;line-height:1.15;color:#fff;">${headline}</h1>
+        <p style="margin:0 0 14px;font-family:'Figtree',Arial,sans-serif;font-size:15.5px;line-height:1.7;color:#C9CBD0;">We've received your order and it's being prepared for shipment. You'll receive a separate email with tracking information once your package ships out.</p>
+        <p style="margin:0;font-family:'Figtree',Arial,sans-serif;font-size:14px;line-height:1.7;color:#9EA0A6;">If you have any questions about your order in the meantime, reply to this email or text us using the button below. We're here 24/7.</p>
+      </td>
+    </tr>
+  `;
+
+  const subject = orderNumber
+    ? `Your United Dispo order ${orderNumber} is confirmed`
+    : `Your United Dispo order is confirmed`;
+
+  return {
+    html: wrap({
+      preheader: orderNumber
+        ? `Confirming your United Dispo order ${orderNumber} — tracking to follow.`
+        : `Confirming your United Dispo order — tracking to follow.`,
+      headline: subject,
+      bodyHtml: body,
+    }),
+    subject,
+  };
+}
+
+/* --------------------------------------------------------------------
    Template: follow-up (ONE fixed template — lost-in-transit refund notice)
 
    Fully hardcoded. To change copy, edit the strings and HTML directly
@@ -316,6 +369,10 @@ module.exports = async function handler(req, res) {
       : `Your United Dispo order has shipped`;
   } else if (template === 'followup') {
     const built = buildFollowUpEmail({ firstName, orderNumber });
+    html = built.html;
+    emailSubject = built.subject;
+  } else if (template === 'confirmation') {
+    const built = buildManualConfirmationEmail({ firstName, orderNumber });
     html = built.html;
     emailSubject = built.subject;
   } else {

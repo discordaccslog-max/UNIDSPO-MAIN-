@@ -200,6 +200,33 @@
       <div class="status" id="orders-status"></div>
     </div>
 
+    <!-- Manual confirmation send -->
+    <div class="card" id="form-confirmation" style="display:none;margin-bottom:16px;">
+      <h2>Manual confirmation send</h2>
+      <p class="card__sub">For orders where the auto-confirmation email never fired (customer closed tab early, ad blocker, etc.). Minimal email — just a "we got your order, tracking to follow" notice. No item details or prices included.</p>
+
+      <div class="row">
+        <div class="field">
+          <label>Customer email <span style="color:var(--gold-hi)">*</span></label>
+          <input type="email" id="c-email" placeholder="customer@example.com" required>
+        </div>
+        <div class="field">
+          <label>Customer first name</label>
+          <input type="text" id="c-firstName" placeholder="First name">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Order number (optional)</label>
+        <input type="text" id="c-orderNumber" placeholder="e.g. 9123720708">
+      </div>
+
+      <div class="status" id="c-status"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="send-confirmation">Send Confirmation Email</button>
+      </div>
+    </div>
+
     <!-- Manual send form (fallback for orders not in KV) -->
     <div class="card" id="form-tracking" style="display:none;">
       <h2>Manual tracking send</h2>
@@ -430,9 +457,9 @@
       document.querySelectorAll('.tab').forEach(function (b) { b.classList.remove('is-on'); });
       btn.classList.add('is-on');
       var tab = btn.getAttribute('data-tab');
-      hide($('orders-view')); hide($('form-tracking')); hide($('log-view'));
+      hide($('orders-view')); hide($('form-confirmation')); hide($('form-tracking')); hide($('log-view'));
       if (tab === 'orders') { show($('orders-view')); loadOrders(); }
-      else if (tab === 'send') { show($('form-tracking')); }
+      else if (tab === 'send') { show($('form-confirmation')); show($('form-tracking')); }
       else if (tab === 'log')  { show($('log-view')); renderLog(); }
     });
   });
@@ -471,6 +498,31 @@
       if (button) { button.disabled = false; button.textContent = oldText; }
     }
   }
+
+  // Send manual confirmation email
+  $('send-confirmation').addEventListener('click', async function () {
+    var payload = {
+      template: 'confirmation',
+      email: $('c-email').value.trim(),
+      firstName: $('c-firstName').value.trim(),
+      orderNumber: $('c-orderNumber').value.trim(),
+    };
+    if (!payload.email) {
+      setStatus($('c-status'), 'err', 'Customer email is required.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      setStatus($('c-status'), 'err', 'Please enter a valid email address.');
+      return;
+    }
+    var ok = await sendEmail(payload, $('c-status'), $('send-confirmation'));
+    if (ok) {
+      // Reset form for next send
+      $('c-email').value = '';
+      $('c-firstName').value = '';
+      $('c-orderNumber').value = '';
+    }
+  });
 
   // Send tracking email
   $('send-tracking').addEventListener('click', async function () {
