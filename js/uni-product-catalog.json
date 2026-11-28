@@ -91,7 +91,7 @@
       "'Buy it now' reads the custom field 'external_link'. Only ACE ULTRA PREMIUM and Boutiq Switch V5 have it, and both point to https://www.youtube.com/. On the other 18 products the button has no link and goes nowhere.",
       "The theme also has a script that sends Add to cart / checkout clicks to a different custom field, 'external_buy_url'. Only ACE ULTRA PREMIUM has it (also youtube.com). Pick one field for buy links on the new site.",
       "The page has a quantity selector, but the external buy link has no way to receive the chosen quantity or strain.",
-      "The theme CSS would also add '🔒 Secured by PayPal' under a buy-buttons block. It doesn't show today because that block is missing, but it contradicts 'Checkout secured by Shopify / Whop'. Use one payment message."
+      "The theme CSS would also add '\ud83d\udd12 Secured by PayPal' under a buy-buttons block. It doesn't show today because that block is missing, but it contradicts 'Checkout secured by Shopify / Whop'. Use one payment message."
     ]
   },
   "products": [
@@ -105,7 +105,7 @@
         "single"
       ],
       "vendor": "My Store",
-      "price": 35.99,
+      "price": 1.99,
       "price_note": "Same price for every variant.",
       "available": true,
       "inventory_tracked": false,
@@ -125,7 +125,7 @@
             "Options": "Hybrid"
           },
           "title": "Hybrid",
-          "price": 35.99,
+          "price": 1.99,
           "compare_at_price": null,
           "available": true,
           "inventory_quantity": null
@@ -135,7 +135,7 @@
             "Options": "Sativa"
           },
           "title": "Sativa",
-          "price": 35.99,
+          "price": 1.99,
           "compare_at_price": null,
           "available": true,
           "inventory_quantity": null
@@ -145,7 +145,7 @@
             "Options": "Indica"
           },
           "title": "Indica",
-          "price": 35.99,
+          "price": 1.99,
           "compare_at_price": null,
           "available": true,
           "inventory_quantity": null
