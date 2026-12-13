@@ -108,6 +108,7 @@ export default async function handler(req, res) {
 
   const product = lookup(slug, variant);
   if (!product) {
+    console.error(`[ud-create] lookup failed: slug="${slug}" variant="${variant}" — no matching catalog entry`);
     return res.status(400).json({ error: 'That product is no longer available.' });
   }
 

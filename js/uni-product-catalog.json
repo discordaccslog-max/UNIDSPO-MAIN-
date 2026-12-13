@@ -193,15 +193,7 @@
       "available": false,
       "inventory_tracked": true,
       "options": [],
-      "variants": [
-        {
-          "title": "Default",
-          "price": 35.99,
-          "compare_at_price": null,
-          "available": false,
-          "inventory_quantity": 0
-        }
-      ],
+      "variants": [],
       "description_lines": [
         "Strain-specific terpene profiles",
         "Tamper-proof and batch-verified",
@@ -317,15 +309,7 @@
       "available": false,
       "inventory_tracked": true,
       "options": [],
-      "variants": [
-        {
-          "title": "Default",
-          "price": 28.99,
-          "compare_at_price": null,
-          "available": false,
-          "inventory_quantity": 0
-        }
-      ],
+      "variants": [],
       "description_lines": [
         "Geek Bar Pulse X Over 10 Flavors / Options",
         "15,000 Puffs Regular Mode",
@@ -745,15 +729,7 @@
       "available": false,
       "inventory_tracked": true,
       "options": [],
-      "variants": [
-        {
-          "title": "Default",
-          "price": 36.99,
-          "compare_at_price": null,
-          "available": false,
-          "inventory_quantity": 0
-        }
-      ],
+      "variants": [],
       "description_lines": [
         "Strain-specific terpene profiles",
         "Tamper-proof and batch-verified",
@@ -1130,6 +1106,16 @@
           "compare_at_price": null,
           "available": true,
           "inventory_quantity": 2
+        },
+        {
+          "option_values": {
+            "Options": "MIXED"
+          },
+          "title": "MIXED",
+          "price": 195.99,
+          "compare_at_price": null,
+          "available": true,
+          "inventory_quantity": 2
         }
       ],
       "description_lines": [
@@ -1204,6 +1190,16 @@
             "Options": "Indica"
           },
           "title": "Indica",
+          "price": 125.99,
+          "compare_at_price": null,
+          "available": true,
+          "inventory_quantity": null
+        },
+        {
+          "option_values": {
+            "Options": "Mixed"
+          },
+          "title": "Mixed",
           "price": 125.99,
           "compare_at_price": null,
           "available": true,
@@ -1286,6 +1282,16 @@
           "compare_at_price": null,
           "available": false,
           "inventory_quantity": 0
+        },
+        {
+          "option_values": {
+            "Options": "Mixed"
+          },
+          "title": "Mixed",
+          "price": 145.99,
+          "compare_at_price": null,
+          "available": true,
+          "inventory_quantity": 5
         }
       ],
       "description_lines": [
@@ -1351,6 +1357,16 @@
             "Options": "New Gen Switch"
           },
           "title": "New Gen Switch",
+          "price": 135.99,
+          "compare_at_price": null,
+          "available": true,
+          "inventory_quantity": null
+        },
+        {
+          "option_values": {
+            "Options": "Mixed"
+          },
+          "title": "Mixed",
           "price": 135.99,
           "compare_at_price": null,
           "available": true,
