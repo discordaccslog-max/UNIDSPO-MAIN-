@@ -755,7 +755,10 @@
                 '<input type="text" class="js-trk" placeholder="e.g. 9400111899223..." autocomplete="off">' +
               '</div>' +
             '</div>' +
-            '<button type="button" class="btn btn--sm js-send">Send Tracking Email</button>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+              '<button type="button" class="btn btn--sm js-send">Send Tracking Email</button>' +
+              '<button type="button" class="btn btn--sm btn--danger js-fu" data-ord="' + escHtml(o.orderNumber) + '">Send Follow-up</button>' +
+            '</div>' +
             '<div class="order-send__status js-status"></div>' +
           '</div>';
       } else {
@@ -915,8 +918,10 @@
       var o2 = ORDERS_CACHE.items.find(function (x) { return String(x.orderNumber) === String(ord2); });
       if (!o2) return;
       var c2 = o2.customer || {};
-      if (!confirm('Send the lost-in-transit follow-up email to ' + (c2.email || 'this customer') + '?')) return;
-      var statusEl2 = fuBtn.parentElement.querySelector('.js-status');
+      var noTrk = !(o2.tracking && o2.tracking.number);
+      if (!confirm('Send the lost-in-transit follow-up email to ' + (c2.email || 'this customer') + '?' +
+        (noTrk ? '\n\nNo tracking email has been sent for this order yet. Sending the follow-up will also remove the order from this list.' : ''))) return;
+      var statusEl2 = fuBtn.closest('.order-send, .order-sent').querySelector('.js-status');
       fuBtn.disabled = true; var oldTxt2 = fuBtn.textContent; fuBtn.textContent = 'Sending…';
       try {
         var res2 = await fetch('/api/admin/send-email', {
