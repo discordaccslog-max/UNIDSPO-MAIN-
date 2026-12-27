@@ -986,7 +986,7 @@
     for (var i = 0; i < targets.length; i++) {
       if (FU_ALL_STOP) break;
       var o = targets[i], c = o.customer;
-      setStatus(st, 'info', 'Sending follow-ups… ' + (i + 1) + ' / ' + targets.length + ' (' + c.email + ')');
+      setStatus(st, 'ok', 'Sending follow-ups… ' + (i + 1) + ' / ' + targets.length + ' (' + c.email + ')');
       try {
         var res = await fetch('/api/admin/send-email', {
           method: 'POST',
