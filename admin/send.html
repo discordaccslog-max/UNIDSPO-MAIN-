@@ -191,6 +191,7 @@
             <option value="all" selected>All orders</option>
           </select>
           <button type="button" class="btn btn--sm btn--hollow" id="orders-refresh" title="Refresh">↻</button>
+          <button type="button" class="btn btn--sm btn--danger" id="orders-fu-all" title="Send the follow-up email to every order in the list that hasn't had one">Follow-up all</button>
         </div>
       </div>
       <p class="card__sub">Every successful purchase appears here automatically. Enter a tracking number and click Send — the customer's email, address, and order details are already filled in. Orders are removed from this list once their follow-up email has been sent (terminal step); the <b>Sent</b> tab keeps the full per-device history.</p>
@@ -959,6 +960,60 @@
         fuBtn.disabled = false; fuBtn.textContent = oldTxt2;
       }
     }
+  });
+
+  // Bulk: send the follow-up email to every order that hasn't had one.
+  var FU_ALL_RUNNING = false, FU_ALL_STOP = false;
+  $('orders-fu-all').addEventListener('click', async function () {
+    var btn = this;
+    if (FU_ALL_RUNNING) { FU_ALL_STOP = true; btn.textContent = 'Stopping…'; return; }
+    var targets = ORDERS_CACHE.items.filter(function (o) {
+      return !o.missing && o.orderNumber && o.customer && o.customer.email && !(o.followUp && o.followUp.sentAt);
+    });
+    var st = $('orders-status');
+    if (!targets.length) { setStatus(st, 'err', 'No orders with a customer email are waiting for a follow-up.'); return; }
+    var unshipped = targets.filter(function (o) { return !(o.tracking && o.tracking.number); }).length;
+    var typed = prompt(
+      'This will email the lost-in-transit follow-up to ' + targets.length + ' customer' + (targets.length === 1 ? '' : 's') +
+      (unshipped ? ' (' + unshipped + ' have no tracking email yet)' : '') +
+      ' and remove each order from this list afterwards.\n\nEmails cannot be un-sent. Type SEND to continue.'
+    );
+    if (typed !== 'SEND') return;
+
+    FU_ALL_RUNNING = true; FU_ALL_STOP = false;
+    btn.textContent = 'Stop';
+    var done = 0, failed = [];
+    for (var i = 0; i < targets.length; i++) {
+      if (FU_ALL_STOP) break;
+      var o = targets[i], c = o.customer;
+      setStatus(st, 'info', 'Sending follow-ups… ' + (i + 1) + ' / ' + targets.length + ' (' + c.email + ')');
+      try {
+        var res = await fetch('/api/admin/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-key': getKey() },
+          body: JSON.stringify({ template: 'followup', email: c.email, firstName: c.first, orderNumber: o.orderNumber }),
+        });
+        var data = await res.json().catch(function () { return {}; });
+        if (res.status === 401) { clearKey(); setTimeout(showGate, 1000); break; }
+        if (!res.ok) { failed.push('#' + o.orderNumber + ': ' + (data.error || 'failed')); continue; }
+        done++;
+        if (data.archived) {
+          ORDERS_CACHE.items = ORDERS_CACHE.items.filter(function (x) { return String(x.orderNumber) !== String(o.orderNumber); });
+          ORDERS_CACHE.total = Math.max(0, (ORDERS_CACHE.total || 1) - 1);
+        } else {
+          o.followUp = { sentAt: Date.now(), sendId: data.id || null };
+        }
+      } catch (err) {
+        failed.push('#' + o.orderNumber + ': network error');
+      }
+      await new Promise(function (r) { setTimeout(r, 700); }); // stay under Resend rate limits
+    }
+    FU_ALL_RUNNING = false; FU_ALL_STOP = false;
+    btn.textContent = 'Follow-up all';
+    renderOrders();
+    setStatus(st, failed.length ? 'err' : 'ok',
+      '✓ Sent ' + done + ' of ' + targets.length + ' follow-ups.' +
+      (failed.length ? ' Failed: ' + failed.join('; ') : ''));
   });
 
   $('orders-refresh').addEventListener('click', function () { loadOrders(true); });
